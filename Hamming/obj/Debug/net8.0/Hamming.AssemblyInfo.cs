@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Hamming")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+266a4e1119975de54e0017cc6ffffb921f0bb026")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+983b20cfcf9c954bc7d164ce632681e06f187d53")]
 [assembly: System.Reflection.AssemblyProductAttribute("Hamming")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Hamming")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

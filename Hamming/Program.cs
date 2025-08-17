@@ -23,7 +23,7 @@ class Program
 
                 string codif = Hamming.HammingAlgo(line, line.Length);
                 
-                File.AppendAllText("Hammingoutput.txt", codif + Environment.NewLine);
+                File.AppendAllText("../Decoding-Hamming/Hammingoutput.txt", codif + Environment.NewLine);
                 
                 
             }

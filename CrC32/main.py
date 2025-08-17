@@ -1,35 +1,64 @@
+# crc32_from_input.py
+# Usage: python crc32_from_input.py input.txt
+# Reads a bitstring from the given file, computes CRC-32 via polynomial long-division (MSB-first),
+# prints the message, CRC, and final frame, and writes the frame to ../VerifCrC32/mensaje.txt
+
 import sys
+import os
 
-# Polinomio estándar CRC-32 (no reflejado)
-POLY = 0x104C11DB7  # 33 bits, incluye el término x^32
+# 33-bit generator polynomial from your PDF (degree 32, leading 1 included).
+GEN_POLY_33 = int("100000100110000010001110110110111", 2)  # 0x104C11DB7
 
-def xor_division(msg_bits: str) -> str:
-    dividend = msg_bits + "0"*32
-    divisor = format(POLY, "b")
-    dividend = list(dividend)
+def crc32_division_bits(msg_bits: str) -> str:
+    """Compute CRC-32 remainder via polynomial long-division (MSB-first)."""
+    working = int(msg_bits + "0" * 32, 2)
+    total_len = len(msg_bits) + 32
+    gen_len = GEN_POLY_33.bit_length()  # 33 bits
 
-    for i in range(len(msg_bits)):
-        if dividend[i] == "1":
-            for j in range(len(divisor)):
-                dividend[i+j] = str(int(dividend[i+j] != divisor[j]))
+    for shift in range(total_len - gen_len, -1, -1):
+        if (working >> (shift + gen_len - 1)) & 1:
+            working ^= (GEN_POLY_33 << shift)
 
-    return "".join(dividend[-32:])
+    remainder = working & ((1 << 32) - 1)
+    return f"{remainder:032b}"
 
-def emisor(input_file: str):
-    # Leer el mensaje binario desde el archivo
-    with open(input_file, "r") as f:
-        msg_bits = f.read().strip()
+def build_frame_bits(msg_bits: str):
+    """Return (frame_bits, crc_bits) where frame = message || CRC bits."""
+    crc_bits = crc32_division_bits(msg_bits)
+    return msg_bits + crc_bits, crc_bits
 
-    crc = xor_division(msg_bits)
-    transmitido = msg_bits + crc
+def main():
+    if len(sys.argv) < 2:
+        print("Uso: python crc32_from_input.py archivo.txt")
+        return
 
-    # Guardar el mensaje + CRC en el archivo de salida
-    with open("../VerifCrC32/mensaje.txt", "w") as f:
-        f.write(transmitido)
+    filename = sys.argv[1]
 
-    print(f"Mensaje transmitido guardado en ../VerifCrC32/mensaje.txt, {transmitido}")
+    try:
+        with open(filename, "r", encoding="utf-8") as f:
+            msg_bits = f.readline().strip()
+    except FileNotFoundError:
+        print(f"No se encontró el archivo: {filename}")
+        return
 
-if len(sys.argv) < 2:
-        print("Uso: python main.py <archivo_entrada.txt> ")
-else:
-        emisor(sys.argv[1])
+    if not msg_bits or not all(c in "01" for c in msg_bits):
+        print("El archivo debe contener solo '0' y '1' en una línea.")
+        return
+
+    frame_bits, crc_bits = build_frame_bits(msg_bits)
+
+    print("Mensaje (bits):   ", msg_bits)
+    print("CRC-32 (32 bits): ", crc_bits)
+    print("Trama final:      ", frame_bits)
+
+    # Write to ../VerifCrC32/mensaje.txt (relative to current working directory)
+    out_dir = os.path.join("..", "VerifCrC32")
+    out_path = os.path.join(out_dir, "mensaje.txt")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as out:
+        out.write(frame_bits + "\n")
+
+    print(f"\nTrama escrita en: {out_path}")
+
+if __name__ == "__main__":
+    main()
