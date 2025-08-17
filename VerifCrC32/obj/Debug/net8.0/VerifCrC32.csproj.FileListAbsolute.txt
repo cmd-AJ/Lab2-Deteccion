@@ -1,0 +1,15 @@
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\bin\Debug\net8.0\VerifCrC32.exe
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\bin\Debug\net8.0\VerifCrC32.deps.json
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\bin\Debug\net8.0\VerifCrC32.runtimeconfig.json
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\bin\Debug\net8.0\VerifCrC32.dll
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\bin\Debug\net8.0\VerifCrC32.pdb
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.AssemblyInfoInputs.cache
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.AssemblyInfo.cs
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.csproj.CoreCompileInputs.cache
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.sourcelink.json
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.dll
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\refint\VerifCrC32.dll
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.pdb
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\VerifCrC32.genruntimeconfig.cache
+C:\Users\15-4JO\Desktop\coding_Code\REDES\Lab2-Deteccion\VerifCrC32\obj\Debug\net8.0\ref\VerifCrC32.dll
