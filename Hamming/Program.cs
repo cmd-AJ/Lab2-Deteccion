@@ -4,7 +4,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Number of arguments: " + args.Length);
+        Console.WriteLine("Numero de argumentos: " + args.Length);
 
         if (args.Length >= 1)
         {

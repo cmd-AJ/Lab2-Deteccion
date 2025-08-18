@@ -9,7 +9,7 @@ public class Hamming
         int r = encontrarR(length);
         int totalLength = length + r;
 
-        Console.WriteLine($"Data length: {length}, Parity bits: {r}, Total length: {totalLength}");
+        Console.WriteLine($"Longitud del Dato: {length}, Bit de paridad: {r}, Longitud total: {totalLength}");
 
         // Step 2: Create array for Hamming code (1-based indexing)
         char[] hammingCode = new char[totalLength + 1]; // Adding 1 for 1-based indexing
@@ -52,7 +52,6 @@ public class Hamming
         return result;
     }
 
-    // Method to find number of parity bits (r)
     private static int encontrarR(int numerolong)
     {
         int r = 0;

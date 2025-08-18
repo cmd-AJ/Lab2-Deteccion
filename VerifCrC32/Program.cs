@@ -38,27 +38,43 @@ class CRC32Verify
             return;
         }
 
-        string frameBits = File.ReadAllText(path).Trim();
-        frameBits = Regex.Replace(frameBits, @"\s+", ""); // quitar espacios
+        string[] lines = File.ReadAllLines(path);
 
-        if (frameBits.Length < 33 || !Regex.IsMatch(frameBits, "^[01]+$"))
+        if (lines.Length == 0)
         {
-            Console.WriteLine("El archivo no contiene una trama válida (solo '0' y '1').");
+            Console.WriteLine("El archivo está vacío.");
             return;
         }
 
-        string mensaje = frameBits.Substring(0, frameBits.Length - 32);
-        string crcRecibido = frameBits.Substring(frameBits.Length - 32);
-        string crcCalculado = ComputeCRC32Bits(mensaje);
+        Console.WriteLine("Verificando tramas en: " + path + "\n");
 
-        Console.WriteLine("Archivo:           " + path);
-        Console.WriteLine("Mensaje (sin CRC): " + mensaje);
-        Console.WriteLine("CRC recibido:      " + crcRecibido);
-        Console.WriteLine("CRC calculado:     " + crcCalculado);
+        int lineaNum = 1;
+        foreach (string rawLine in lines)
+        {
+            string frameBits = rawLine.Trim();
+            frameBits = Regex.Replace(frameBits, @"\s+", ""); // quitar espacios
 
-        if (crcRecibido == crcCalculado)
-            Console.WriteLine(" mensaje válido sin errores detectados.");
-        else
-            Console.WriteLine("Mensaje inválido CRC no coincide.");
+            if (frameBits.Length < 33 || !Regex.IsMatch(frameBits, "^[01]+$"))
+            {
+                Console.WriteLine($"Línea {lineaNum}: inválida (contiene caracteres no binarios o demasiado corta).");
+            }
+            else
+            {
+                string mensaje = frameBits.Substring(0, frameBits.Length - 32);
+                string crcRecibido = frameBits.Substring(frameBits.Length - 32);
+                string crcCalculado = ComputeCRC32Bits(mensaje);
+
+                Console.WriteLine($"Línea {lineaNum}:");
+                Console.WriteLine($"  Mensaje (sin CRC): {mensaje}");
+                Console.WriteLine($"  CRC recibido:      {crcRecibido}");
+                Console.WriteLine($"  CRC calculado:     {crcCalculado}");
+
+                if (crcRecibido == crcCalculado)
+                    Console.WriteLine(" Mensaje válido (sin errores detectados).\n");
+                else
+                    Console.WriteLine(" Mensaje inválido (CRC no coincide).\n");
+            }
+            lineaNum++;
+        }
     }
 }
